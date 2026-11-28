@@ -35,7 +35,7 @@
 		qcom,mdss-dsi-pan-enable-dynamic-fps;
 		qcom,mdss-dsi-pan-fps-update =
 			"dfps_immediate_porch_mode_vfp";
-		qcom,dsi-supported-dfps-list = <60 120 90>;
+		qcom,dsi-supported-dfps-list = <60 120 90 30>;
 qcom,mdss-dsi-display-timings {
 			timing@0{
 				qcom,mdss-dsi-video-mode;
@@ -132,6 +132,7 @@ qcom,mdss-dsi-display-timings {
 	mi,doze-hbm-dbv-level = <245>;
 	mi,doze-lbm-dbv-level = <20>;
 	mi,dfps-vfp = <60 2416>, <90 812>, <120 16>;
+	mi,dfps-hfp-fps = <30>;
 	mi,doze-cmd-fps = <30>;
 	mi,doze-fallback-dbv = <0xe5 0x10>;
 	mi,power-off-delay-ms = <2 1>;
@@ -156,6 +157,14 @@ qcom,mdss-dsi-display-timings {
 				39 00 00 00 00 00 03 F0 AA 00
 			];
 			mi,mdss-dsi-bl-sync-off-command-state = "dsi_lp_mode";
+			mi,mdss-dsi-aod-enter-command = [
+				39 00 00 00 00 00 02 39 00
+			];
+			mi,mdss-dsi-aod-enter-command-state = "dsi_hs_mode";
+			mi,mdss-dsi-aod-exit-command = [
+				05 00 00 00 00 00 01 38
+			];
+			mi,mdss-dsi-aod-exit-command-state = "dsi_hs_mode";
 			mi,mdss-dsi-doze-hbm-command = [
 				15 00 00 00 00 00 02 6D 01
 				39 00 00 00 00 00 03 51 00 F5
