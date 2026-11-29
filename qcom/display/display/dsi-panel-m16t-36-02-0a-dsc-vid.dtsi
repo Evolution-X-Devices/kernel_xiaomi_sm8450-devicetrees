@@ -196,6 +196,7 @@
 	mi,doze-hbm-dbv-level = <245>;
 	mi,doze-lbm-dbv-level = <20>;
 	mi,dfps-hfp-fps = <30>;
+	mi,fps-gamma-post-kickoff;
 	mi,underflow-color-black;
 	mi,power-off-delay-ms = <2 0>;
 	mi,aod-nolp-command-enabled;
