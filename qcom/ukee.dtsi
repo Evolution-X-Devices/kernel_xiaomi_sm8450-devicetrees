@@ -317,3 +317,8 @@
 &msm_cvp {
 	/delete-property/ cache-slice-names;
 };
+
+/* Stock OS3.0.4.0 disables ASPM L0s on the WLAN PCIe RC0 */
+&pcie0 {
+	qcom,no-l0s-supported;
+};
