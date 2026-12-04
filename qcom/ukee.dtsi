@@ -304,7 +304,7 @@
 
 &ufshc_mem
 {
-	qcom,prime-mask = <0x70>;
+	qcom,prime-mask = <0x80>;
 	qcom,silver-mask = <0x0f>;
 };
 
