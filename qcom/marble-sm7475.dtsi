@@ -561,15 +561,47 @@
 };
 
 /*
- * The ukee GPU has 7 power levels (0-6, 580-220 MHz) instead of the 13 of cape,
- * so the cape levels 7 and 9 fail to bind (-EINVAL). Use the ukee levels with
- * the same frequencies: 3 = 364 MHz (cape 9), 1 = 515 MHz (cape 7).
+ * The ukee GPU has 7 power levels (0-6, 580-220 MHz) instead of the 13 of cape.
+ * Override all three BCL levels monotonically so lvl2 never clamps higher than
+ * lvl1 (lvl0 = 515 MHz, lvl1 = 439 MHz, lvl2 = 324..220 MHz).
  */
 &thermal_zones {
+	pm8350b-bcl-lvl0 {
+		cooling-maps {
+			vbat_gpu0 {
+				cooling-device = <&msm_gpu 1 1>;
+			};
+		};
+	};
+
+	pm8350b-bcl-lvl1 {
+		cooling-maps {
+			vbat_gpu1 {
+				cooling-device = <&msm_gpu 2 2>;
+			};
+		};
+	};
+
 	pm8350b-bcl-lvl2 {
 		cooling-maps {
 			vbat_gpu2 {
-				cooling-device = <&msm_gpu 3 3>;
+				cooling-device = <&msm_gpu 4 THERMAL_NO_LIMIT>;
+			};
+		};
+	};
+
+	pm8350c-bcl-lvl0 {
+		cooling-maps {
+			vph_gpu0 {
+				cooling-device = <&msm_gpu 1 1>;
+			};
+		};
+	};
+
+	pm8350c-bcl-lvl1 {
+		cooling-maps {
+			vph_gpu1 {
+				cooling-device = <&msm_gpu 2 2>;
 			};
 		};
 	};
@@ -577,7 +609,7 @@
 	pm8350c-bcl-lvl2 {
 		cooling-maps {
 			vph_gpu2 {
-				cooling-device = <&msm_gpu 3 3>;
+				cooling-device = <&msm_gpu 4 THERMAL_NO_LIMIT>;
 			};
 		};
 	};
